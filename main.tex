@@ -1,0 +1,45 @@
+% ------------------------------------------------------------------------
+% Relatório Parcial de Iniciação Científica (PIBIC/CNPq -- UNIFIO)
+% Classe abnTeX2 em modo artigo (ABNT NBR 6022, NBR 10520 e NBR 6023)
+% Formatação conforme Edital NuPE PIBIC 2025/2026 (A4, Arial 12, 1,5)
+% ------------------------------------------------------------------------
+
+\documentclass[
+	article,
+	12pt,
+	oneside,
+	a4paper,
+	english,
+	brazil
+]{abntex2}
+
+% Configuração modular
+\input{config/pacotes}
+\input{config/estilo}
+\input{config/metadados}
+\input{dados/metricas}
+
+\begin{document}
+
+\selectlanguage{brazil}
+\frenchspacing
+
+\input{pretextual/cabecalho}
+\input{pretextual/resumo}
+\input{pretextual/abstract}
+
+\textual
+
+\input{secoes/01-introducao}
+\input{secoes/02-metodologia}
+\input{secoes/03-resultados}
+\input{secoes/04-cronograma}
+\input{secoes/05-consideracoes}
+
+\postextual
+
+\input{secoes/06-agradecimentos}
+
+\bibliography{bib/referencias}
+
+\end{document}
