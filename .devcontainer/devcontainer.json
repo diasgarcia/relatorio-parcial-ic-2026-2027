@@ -1,0 +1,27 @@
+{
+	"name": "VSCode LaTeX (abnTeX2)",
+	"build": {
+		"dockerfile": "Dockerfile",
+		"args": {
+			"VARIANT": "trixie",
+			"USERNAME": "latex"
+		}
+	},
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"latex-workshop.formatting.latex": "latexindent",
+				"latex-workshop.view.pdf.viewer": "tab",
+				"latex-workshop.synctex.afterBuild.enabled": true,
+				"latex-workshop.latex.autoBuild.run": "onSave",
+				"latex-workshop.latex.autoClean.run": "onFailed",
+				"latex-workshop.intellisense.package.enabled": true,
+				"latex-workshop.chktex.enabled": false
+			},
+			"extensions": [
+				"James-Yu.latex-workshop"
+			]
+		}
+	},
+	"remoteUser": "latex"
+}

@@ -1,0 +1,54 @@
+{
+	"editor.suggestSelection": "recentlyUsedByPrefix",
+	"files.trimTrailingWhitespace": true,
+	"latex-workshop.view.pdf.viewer": "tab",
+	"latex-workshop.synctex.afterBuild.enabled": true,
+	"latex-workshop.latex.autoBuild.run": "onSave",
+	"latex-workshop.latex.autoClean.run": "onFailed",
+	"latex-workshop.intellisense.package.enabled": true,
+	"latex-workshop.chktex.enabled": false,
+	"latex-workshop.latex.tools": [
+		{
+			"name": "latexmk",
+			"command": "latexmk",
+			"args": [
+				"-g",
+				"-synctex=1",
+				"-interaction=nonstopmode",
+				"-file-line-error",
+				"-pdf",
+				"-outdir=%OUTDIR%",
+				"%DOC%"
+			],
+			"env": {}
+		}
+	],
+	"latex-workshop.latex.recipes": [
+		{
+			"name": "latexmk (pdflatex + bibtex)",
+			"tools": [
+				"latexmk"
+			]
+		}
+	],
+	"files.exclude": {
+		"**/*.aux": true,
+		"**/*.bbl": true,
+		"**/*.blg": true,
+		"**/*.brf": true,
+		"**/*.fdb_latexmk": true,
+		"**/*.fls": true,
+		"**/*.idx": true,
+		"**/*.ilg": true,
+		"**/*.ind": true,
+		"**/*.lof": true,
+		"**/*.log": true,
+		"**/*.lot": true,
+		"**/*.nlo": true,
+		"**/*.nls": true,
+		"**/*.out": true,
+		"**/*.synctex.gz": true,
+		"**/*.synctex(busy)": true,
+		"**/*.toc": true
+	}
+}

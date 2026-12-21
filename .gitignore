@@ -1,0 +1,26 @@
+# VsCode
+
+.vs
+
+# LaTeX compile stuff
+*.fdb_latexmk
+*.blg
+*.log
+*.out
+*.aux
+*.toc
+*.lof
+*.fls
+*.gz
+*.bst
+*.bbl
+*.suo
+*.lot
+*.brf
+*.idx
+*.ilg
+*.ind
+*.nlo
+*.nls
+*.synctex.gz
+.latex-build
