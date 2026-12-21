@@ -1,0 +1,56 @@
+% !TEX root = ../main.tex
+% ------------------------------------------------------------------------
+% Cabeçalho institucional (logos + dados da bolsa + título e autoria)
+% ------------------------------------------------------------------------
+
+\begin{center}
+	\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccc@{}}
+		\logoInstitucional[1.1cm]{logo-unifio.png}{UNIFIO} &
+		\logoInstitucional[1.1cm]{logo-nupe.png}{NuPE} &
+		\logoInstitucional[1.1cm]{logo-pibic.png}{PIBIC} &
+		\logoInstitucional[1.1cm]{logo-cnpq.png}{CNPq}
+	\end{tabular*}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+	{\small\bfseries
+		\MakeUppercase{\Mantenedora}\\
+		\MakeUppercase{\Instituicao}\\
+		\MakeUppercase{\NucleoPesquisa}\\
+		\MakeUppercase{\ProgramaIC}\\[0.25cm]
+		RELATÓRIO PARCIAL DE ATIVIDADES -- \MakeUppercase{\EditalPIBIC}
+	}
+\end{center}
+
+\vspace{0.25cm}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+	\toprule
+	\textbf{Bolsista:}      & \NomeBolsista\ (\CursoBolsista) \\
+	\textbf{Orientação:}    & \NomeOrientadora\ (Orientadora) e \NomeCoorientador\ (Coorientador) \\
+	\textbf{Área:}          & \AreaEdital \\
+	\textbf{Modalidade:}    & PIBIC/CNPq -- Processo: \NumeroProcessoCNPq \\
+	\textbf{Vigência:}      & \VigenciaBolsa\ (Relatório Parcial: \PrazoParcial) \\
+	\bottomrule
+\end{tabularx}
+
+\vspace{0.6cm}
+
+\begin{center}
+	{\large\bfseries\MakeUppercase{\TituloPT}}\\[0.35cm]
+	{\normalsize\MakeUppercase{\TituloEN}}\\[0.45cm]
+	{\normalsize
+		\NomeBolsista\textsuperscript{1};
+		\NomeOrientadora\textsuperscript{2};
+		\NomeCoorientador\textsuperscript{2}
+	}\\[0.25cm]
+	{\footnotesize
+		\textsuperscript{1}Discente do curso de \CursoBolsista, \Instituicao.\\
+		\textsuperscript{2}Docentes do curso de \CursoBolsista, \Instituicao.
+	}
+\end{center}
+
+\vspace{0.2cm}

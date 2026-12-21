@@ -1,0 +1,128 @@
+% !TEX root = ../main.tex
+% ------------------------------------------------------------------------
+% Seção 3: Resultados Parciais e Discussão
+% ------------------------------------------------------------------------
+
+\section{Resultados Parciais e Discussão}
+
+Esta seção apresenta os resultados alcançados na primeira metade da bolsa. Os números consolidados da base serão congelados e inseridos quando a coleta atingir 15.000 vagas. Os resultados da validação empírica da camada exploratória e as entregas técnico-científicas do período já estão concluídos.
+
+\subsection{Consolidação da base empírica}
+
+Entre \DataInicioColeta\ e \DataCorteBase, o pipeline consolidou \TotalVagas\ anúncios de vagas de entrada em tecnologia provenientes de \TotalPortais\ portais públicos. A Tabela~\ref{tab:portais} apresenta a distribuição das vagas por portal de origem.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Distribuição das vagas de entrada consolidadas por portal de origem (\DataInicioColeta\ a \DataCorteBase).}
+	\label{tab:portais}
+	\begin{tabular}{@{}lrr@{}}
+		\toprule
+		\textbf{Portal de origem} & \textbf{Vagas ($n$)} & \textbf{Participação (\%)} \\
+		\midrule
+		LinkedIn   & \VagasLinkedin   & \PctLinkedin   \\
+		InfoJobs   & \VagasInfojobs   & \PctInfojobs   \\
+		Sólides    & \VagasSolides    & \PctSolides    \\
+		Gupy       & \VagasGupy       & \PctGupy       \\
+		Jobbol     & \VagasJobbol     & \PctJobbol     \\
+		Recrutei   & \VagasRecrutei   & \PctRecrutei   \\
+		Vagas.com  & \VagasVagasCom   & \PctVagasCom   \\
+		Abler      & \VagasAbler      & \PctAbler      \\
+		GeekHunter & \VagasGeekhunter & \PctGeekhunter \\
+		Trampos    & \VagasTrampos    & \PctTrampos    \\
+		\midrule
+		\textbf{Total} & \textbf{\TotalVagas} & \textbf{100,0\%} \\
+		\bottomrule
+	\end{tabular}
+	\fonte{Dados da pesquisa (\DataCorteBase).}
+\end{table}
+
+A coleta confirma o papel central do LinkedIn na amostra (\PctLinkedin), complementado pelos demais nove portais. A combinação de fontes amplia o alcance sobre vagas de estágio, aprendiz e funções operacionais de tecnologia que aparecem com menor frequência em uma única plataforma.
+
+Quanto ao perfil das oportunidades, a Figura~\ref{fig:nivel-modalidade} resume a distribuição dos anúncios por nível de entrada (júnior: \PctJunior; estágio: \PctEstagio; aprendiz: \PctAprendiz; trainee: \PctTrainee) e por modalidade de trabalho (presencial: \PctPresencial; híbrido: \PctHibrido; remoto: \PctRemoto; não informado: \PctModalidadeNaoInfo).
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Distribuição das vagas consolidadas por nível de entrada e por modalidade de trabalho.}
+	\label{fig:nivel-modalidade}
+	\graficoOuPlaceholder{distribuicao-nivel-modalidade.pdf}{Gráfico de barras com a distribuição por nível de entrada (Júnior, Estágio, Aprendiz, Trainee) e modalidade (Presencial, Híbrido, Remoto, Não informado).}
+	\fonte{Dados da pesquisa (\DataCorteBase).}
+\end{figure}
+
+No recorte geográfico, a Figura~\ref{fig:regiao-polos} mostra a concentração das vagas por macrorregião (com destaque para Sudeste, \PctSudeste; Sul, \PctSul; e Nordeste, \PctNordeste) e os principais polos tecnológicos do país, liderados por \PoloLider\ (\PctPoloLider).
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Distribuição geográfica das vagas por macrorregião e principais polos tecnológicos.}
+	\label{fig:regiao-polos}
+	\graficoOuPlaceholder{distribuicao-regional-polos.pdf}{Gráfico de barras horizontais com a distribuição por macrorregião e Top 10 polos tecnológicos.}
+	\fonte{Dados da pesquisa (\DataCorteBase).}
+\end{figure}
+
+\subsection{Panorama exploratório do trabalho paralelo}
+
+Na camada exploratória publicada em paralelo, os anúncios distribuem-se em \TotalAreasExploratorias\ áreas técnicas. Os maiores volumes concentram-se em \TopAreasTexto. Entre as tecnologias e habilidades mais frequentes no catálogo exploratório, destacam-se \TopSkillsTexto. A Figura~\ref{fig:panorama-exploratorio} apresenta essa leitura preliminar.
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Panorama exploratório das principais áreas técnicas e habilidades citadas nos anúncios (camada paralela anterior à taxonomia MEC/SBC).}
+	\label{fig:panorama-exploratorio}
+	\graficoOuPlaceholder{panorama-exploratorio-areas-skills.pdf}{Gráfico exploratório das principais áreas técnicas e habilidades mais citadas ou com maior presença média entre áreas.}
+	\fonte{Dados da pesquisa (\DataCorteBase).}
+\end{figure}
+
+Esses achados oferecem uma linha de base útil para o desenho da taxonomia, mas ainda não respondem à comparação curricular. Os rótulos atuais misturam tecnologias pontuais, ferramentas de produtividade e atividades operacionais no mesmo plano. O Bloco 2 organizará esses elementos em três camadas conceituais alinhadas às DCNs do MEC e aos Referenciais da SBC.
+
+\subsection{Qualidade dos dados e validação preliminar}
+
+A validação empírica executada na release versionada \ValReleaseTag\ (\ValBaseTotal\ vagas) analisou \ValAmostra\ anúncios sorteados aleatoriamente, com fichas, catálogo e amostra disponibilizados publicamente para auditoria \cite{garcia2026techskills}. A Tabela~\ref{tab:validacao} sintetiza os resultados da revisão manual e da avaliação quantitativa da extração de habilidades.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Resultados da revisão manual e da validação do extrator exploratório na amostra da release \ValReleaseTag\ ($n = \ValAmostra$ vagas).}
+	\label{tab:validacao}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}Xr@{}}
+		\toprule
+		\textbf{Dimensão avaliada} & \textbf{Indicador} & \textbf{Resultado} \\
+		\midrule
+		\multirow{4}{=}{Revisão manual (escopo e catálogo)}
+			& Anúncios sem erro nos critérios avaliados & \ValSemErro \\
+			& Anúncios com habilidade ausente do catálogo & \ValErrosCatalogo \\
+			& Anúncios fora do escopo de TI aceitos pelo filtro & \ValErrosEscopo \\
+			& Taxa de erro na amostra (\ValErrosTotais/\ValAmostra) & \ValTaxaErro \\
+		\midrule
+		\multirow{6}{=}{Extração de habilidades (\ValCatalogoRotulos\ rótulos)}
+			& Vínculos verdadeiros positivos (VP) & \ValVP \\
+			& Vínculos falsos positivos (FP) & \ValFP \\
+			& Vínculos falsos negativos (FN) & \ValFN \\
+			& Total de vínculos na referência / na extração & \ValTotalRef\ / \ValTotalExt \\
+			& Micro-F1 (Equação~\ref{eq:micro-f1}) & \ValMicroFUm \\
+			& Marcações de referência fora do catálogo & \ValForaCatalogo \\
+		\bottomrule
+	\end{tabularx}
+	\fonte{Dados da pesquisa, release \ValReleaseTag\ \cite{garcia2026techskills}.}
+\end{table}
+
+Os números mostram dois resultados complementares. Primeiro, dentro do vocabulário definido (\ValCatalogoRotulos\ rótulos), o extrator exploratório alcançou micro-F1 de \ValMicroFUm, com equilíbrio entre falsos positivos (\ValFP) e falsos negativos (\ValFN). A revisão manual registrou taxa de erro de \ValTaxaErro\ (\ValErrosTotais\ anúncios em \ValAmostra), sendo apenas \ValErrosEscopo\ anúncios fora do escopo de tecnologia (como qualidade de fornecedores, manutenção de empilhadeiras, atendimento de recursos humanos e assistência técnica agrícola).
+
+Segundo, a medição identificou \ValForaCatalogo\ marcações de referência fora do catálogo fechado de \ValCatalogoRotulos\ rótulos (como ferramentas específicas de nuvem, observabilidade, roteamento frontend e gestão de chamados). Esse achado confirma que um catálogo exploratório plano não captura toda a diversidade das descrições nem distingue se uma menção representa requisito obrigatório, desejável ou apenas contexto da empresa. Portanto, os resultados da validação justificam diretamente a construção da taxonomia hierárquica (Bloco 2) e a reestruturação do tratamento de dados em campos reais dos anúncios (Bloco 3).
+
+\subsection{Produtos gerados e limitações atuais}
+
+Na primeira metade do projeto, a pesquisa gerou os seguintes produtos técnico-científicos:
+
+\begin{itemize}
+	\item \textbf{Repositório de código aberto:} código de coleta, documentação de arquitetura, testes automatizados e artefatos de validação da release \ValReleaseTag\ publicados sob licença MIT no GitHub \cite{garcia2026techskills};
+	\item \textbf{Conjunto de dados derivado público:} snapshot principal em Parquet disponibilizado no Kaggle com identificador DOI \cite{garcia2026kaggle} e espelho público no Hugging Face \cite{garcia2026huggingface};
+	\item \textbf{Painel exploratório web:} interface pública para consulta de rankings e vagas coletadas\footnote{Disponível em: \url{https://diasgarcia.github.io/tech-skills-br/}.};
+	\item \textbf{Articulação científica:} troca metodológica sobre extração de competências e governança de dados com pesquisadores do projeto SKORE (ICMC/USP).
+\end{itemize}
+
+Quatro limitações delimitam a interpretação dos resultados parciais:
+
+\begin{enumerate}
+	\item a amostra retrata anúncios publicados nos \TotalPortais\ portais monitorados e não representa a totalidade do mercado nem o número real de contratações;
+	\item a participação concentrada no LinkedIn pode refletir o perfil de empresas que anunciam nessa rede;
+	\item uma ausência de menção no texto do anúncio não garante que a habilidade seja dispensável na função;
+	\item a camada exploratória atual ainda não separa os anúncios em seções estruturadas nem mapeia as habilidades às competências formais das DCNs do MEC e dos Referenciais da SBC.
+\end{enumerate}

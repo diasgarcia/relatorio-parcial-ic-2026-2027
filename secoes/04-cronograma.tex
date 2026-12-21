@@ -1,0 +1,44 @@
+% !TEX root = ../main.tex
+% ------------------------------------------------------------------------
+% Seção 4: Cronograma e Próximos Passos
+% ------------------------------------------------------------------------
+
+\section{Cronograma e Próximos Passos}
+
+A Tabela~\ref{tab:cronograma} compara o andamento real da pesquisa com as treze etapas (\emph{i} a \emph{xiii}) aprovadas no projeto original para o ciclo de agosto de 2026 a julho de 2027, vinculando cada item às macrofases da Figura~\ref{fig:etapas-pesquisa}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Acompanhamento das etapas previstas no cronograma do projeto aprovado (ago/2026 a jul/2027).}
+	\label{tab:cronograma}
+	\small
+	\begin{tabularx}{\textwidth}{@{}cXccc@{}}
+		\toprule
+		\textbf{Etapa} & \textbf{Atividade prevista no projeto} & \textbf{Período} & \textbf{Bloco} & \textbf{Status} \\
+		\midrule
+		i    & Levantamento bibliográfico sobre mercado de TI e estudos correlatos & Ago--Set/26 & 1 e 2 & Concluída (contínuo) \\
+		ii   & Definição das fontes de dados e planejamento da coleta & Ago--Set/26 & 1 & Concluída \\
+		iii  & Coleta e armazenamento contínuo dos dados de vagas & Set--Nov/26 & 1 & Concluída (ativa) \\
+		iv   & Pré-processamento e tratamento dos dados (camada exploratória; refino no Bloco 3) & Out--Dez/26 & 1 e 3 & Parcial \\
+		v    & Extração de competências a partir das descrições (exploratória validada; definitiva no Bloco 3) & Nov/26--Jan/27 & 1 e 3 & Parcial \\
+		vi   & Organização em banco relacional (SQLite) e integração com Python & Nov/26--Jan/27 & 1 & Concluída \\
+		vii  & Análise exploratória dos dados em Python & Dez/26--Fev/27 & 1 e 3 & Em andamento \\
+		viii & Identificação de padrões, taxonomia MEC/SBC e análise comparativa & Jan--Mar/27 & 2 e 4 & Em andamento \\
+		ix   & Elaboração e entrega do relatório parcial (\PrazoParcial) & Jan--Fev/27 & -- & Em andamento \\
+		x    & Consolidação dos resultados finais e construção de visualizações & Fev--Mai/27 & 4 & Prevista \\
+		xi   & Redação do relatório final e do artigo científico & Mai--Jun/27 & 4 & Prevista \\
+		xii  & Revisão e ajustes finais do trabalho & Jun--Jul/27 & 4 & Prevista \\
+		xiii & Preparação para apresentação no CIC/UNIFIO e entrega final (\PrazoFinal) & Jul--Ago/27 & 4 & Prevista \\
+		\bottomrule
+	\end{tabularx}
+	\fonte{Adaptado do cronograma aprovado no projeto de iniciação científica (2026).}
+\end{table}
+
+Na segunda metade da bolsa (março a julho de 2027), o plano de trabalho prioriza quatro entregas sequenciais:
+
+\begin{enumerate}
+	\item \textbf{Conclusão do Bloco 2:} finalizar a análise documental da Resolução CNE/CES nº 5/2016 e dos \TotalVolumesSBC\ volumes dos Referenciais da SBC, formalizar a taxonomia em três níveis e validá-la com o SWEBOK e com os orientadores.
+	\item \textbf{Execução do Bloco 3:} reconstruir o pipeline de tratamento para separar campos reais dos anúncios (requisitos obrigatórios, desejáveis e responsabilidades), aplicar limpeza e deduplicação voltadas à pesquisa e classificar a base conforme a taxonomia validada.
+	\item \textbf{Execução do Bloco 4:} calcular indicadores de aderência e lacunas (\emph{skill gaps}) entre as competências exigidas em vagas de entrada e as diretrizes curriculares dos cursos de Computação.
+	\item \textbf{Disseminação científica:} redigir o relatório final (\PrazoFinal), preparar a apresentação no Congresso de Iniciação Científica (CIC) da UNIFIO e submeter artigo científico em evento ou periódico da área.
+\end{enumerate}

@@ -1,0 +1,27 @@
+% !TEX root = ../main.tex
+% ------------------------------------------------------------------------
+% Seção 1: Introdução
+% ------------------------------------------------------------------------
+
+\section{Introdução}
+
+O mercado de tecnologia muda rápido. A automação, a análise de dados e a inteligência artificial alteram as competências exigidas dos profissionais \cite{wef2023, lund2021}. O avanço da inteligência artificial aumenta a demanda por conhecimentos em estatística, ciência da computação e aprendizado de máquina \cite{green2025}.
+
+A literatura registra lacunas recorrentes entre a formação universitária e as exigências das empresas. Esse descompasso recebe o nome de \emph{skill gap} \cite{rikala2024}. Estudos baseados em dados reais de mercado mostram a dificuldade de alinhar currículos acadêmicos às atividades profissionais \cite{jang2016, bakhshi2017}. Pesquisas com estudantes e graduados confirmam que a formação nem sempre indica com clareza quais habilidades têm maior peso na contratação \cite{lohberger2022, alam2025}.
+
+No Brasil, os cursos de graduação em Computação seguem dois marcos principais. O primeiro é a Resolução CNE/CES nº 5, de 16 de novembro de 2016, que institui as Diretrizes Curriculares Nacionais (DCNs) para a área \cite{brasil2016dcn}. O segundo conjunto reúne os Referenciais de Formação para os Cursos de Graduação em Computação da Sociedade Brasileira de Computação (SBC) \cite{zorzo2017sbc}. Para a área de Engenharia de Software, o \emph{Guide to the Software Engineering Body of Knowledge} (SWEBOK) complementa a definição técnica de áreas de conhecimento \cite{washizaki2024swebok}.
+
+Avaliar se esses marcos atendem ao mercado brasileiro exige dados empíricos sobre vagas reais. Plataformas de recrutamento online concentram esse registro, com destaque para o LinkedIn \cite{linkedin2026}. Contudo, não existia uma base aberta, contínua e estruturada com anúncios de vagas de entrada em tecnologia no Brasil. Estudos recentes propõem métodos automatizados para extrair competências de anúncios de emprego, como o motor SKORE \cite{menezes2026skore}. Mesmo nessas iniciativas, a obtenção e a governança de bases de vagas ainda impõem barreiras técnicas e legais.
+
+Este projeto tem como objetivo geral analisar as competências demandadas pelo mercado de trabalho na área de tecnologia por meio da coleta e da análise de dados de plataformas de recrutamento online. Para cumprir esse propósito, o plano de trabalho define seis objetivos específicos:
+
+\begin{enumerate}
+	\item coletar anúncios de vagas de emprego em plataformas de recrutamento online na área de tecnologia;
+	\item armazenar e organizar os registros em um banco de dados estruturado;
+	\item executar o pré-processamento dos dados, com limpeza e padronização das informações;
+	\item analisar a base com ferramentas computacionais em Python e bibliotecas de análise de dados;
+	\item identificar padrões e tendências nas competências mais demandadas pelo mercado;
+	\item apresentar os resultados por meio de visualizações e indicadores objetivos.
+\end{enumerate}
+
+Este relatório parcial cobre a primeira metade da vigência da bolsa (\VigenciaBolsa). O documento apresenta a construção do instrumento de coleta de vagas de entrada no Brasil, os refinamentos metodológicos adotados em relação à proposta inicial, a validação empírica da camada exploratória e o plano da etapa seguinte, dedicada à taxonomia curricular baseada nas DCNs do MEC e nos Referenciais da SBC.

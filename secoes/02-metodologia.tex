@@ -1,0 +1,99 @@
+% !TEX root = ../main.tex
+% ------------------------------------------------------------------------
+% Seção 2: Metodologia
+% ------------------------------------------------------------------------
+
+\section{Metodologia}
+
+A pesquisa adota uma abordagem quantitativa e documental. O trabalho combina a coleta automatizada de anúncios públicos de vagas de tecnologia com a análise dos referenciais curriculares de graduação em Computação no Brasil.
+
+\subsection{Visão geral das etapas da pesquisa}
+
+O percurso metodológico divide-se em quatro macrofases sequenciais, com um ramo paralelo de caráter exploratório. A Figura~\ref{fig:etapas-pesquisa} apresenta a organização das etapas e indica a posição atual da pesquisa.
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Macrofases metodológicas da pesquisa e estágio atual de execução.}
+	\label{fig:etapas-pesquisa}
+	\includegraphics[width=\textwidth]{fig/diagramas/estagios-pesquisa.drawio.pdf}
+	\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+O Bloco 1 (Base e Coleta) está concluído. Ele abrange a definição do problema, a construção do instrumento de coleta (\texttt{tech-skills-br}) \cite{garcia2026techskills} e a aquisição contínua de dados brutos de vagas de entrada. A partir desses registros, um trabalho paralelo disponibiliza gráficos exploratórios, um painel público e conjuntos de dados derivados \cite{garcia2026kaggle, garcia2026huggingface}.
+
+A pesquisa encontra-se no Bloco 2 (Referencial e Taxonomia). Essa etapa analisa os documentos do MEC e da SBC para definir uma taxonomia hierárquica em três níveis: tecnologias, conhecimentos e competências. O Bloco 3 (Tratamento dos Dados) e o Bloco 4 (Análise e Publicação) ocorrerão na segunda metade da vigência, após a validação da taxonomia com os orientadores.
+
+\subsection{Coleta e armazenamento de dados}
+
+Para viabilizar a base empírica, o projeto refinou três escolhas operacionais previstas na proposta inicial, sem alterar os objetivos aprovados:
+
+\begin{itemize}
+	\item \textbf{Recorte de nível de entrada no Brasil:} a coleta concentra-se em vagas de estágio, aprendiz, trainee e nível júnior. Esse recorte alinha a análise ao perfil de estudantes e recém-formados em graduação.
+	\item \textbf{Cobertura multi-portal:} o LinkedIn permanece como fonte principal, conforme previsto. O coletor inclui mais nove portais públicos brasileiros (InfoJobs, Sólides, Gupy, Jobbol, Recrutei, Vagas.com, Abler, GeekHunter e Trampos), totalizando \TotalPortais\ fontes. Essa ampliação reduz o viés de uma plataforma única.
+	\item \textbf{Armazenamento em SQLite:} a proposta inicial indicou um banco de dados relacional, citando o MySQL como exemplo. A implementação adotou o SQLite por dispensar servidor dedicado, simplificar a auditoria local e facilitar o versionamento dos snapshots da base.
+\end{itemize}
+
+A coleta opera de forma contínua sobre anúncios publicados a partir de \DataInicioColeta. Cada registro armazena identificadores de origem, título, empresa, localidade, modalidade de trabalho, data de publicação, nível de entrada e texto da descrição. O pipeline aplica deduplicação inicial por identificadores canônicos e critérios combinados de título, empresa, localidade e proximidade temporal.
+
+A Figura~\ref{fig:fluxo-coleta} resume o fluxo de aquisição dos anúncios e a separação entre o corpus bruto, o trabalho paralelo exploratório e o fluxo definitivo da pesquisa.
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Fluxo do pipeline de coleta, governança e uso analítico dos dados.}
+	\label{fig:fluxo-coleta}
+	\includegraphics[width=\textwidth]{fig/diagramas/pipeline-coleta.drawio.pdf}
+	\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+\subsection{Camada exploratória paralela e validação preliminar}
+
+Para compartilhar a base e testar o comportamento dos anúncios durante a coleta, o projeto implementou uma camada exploratória no repositório \texttt{tech-skills-br}. Essa camada aplica regras genéricas para filtrar anúncios fora de tecnologia, classificar vagas em \TotalAreasExploratorias\ áreas técnicas e identificar menções a \ValCatalogoRotulos\ rótulos de habilidades.
+
+Esses filtros e esse catálogo atendem apenas ao trabalho paralelo exploratório. Eles não substituem o tratamento definitivo da pesquisa, que exigirá segmentação dos anúncios em campos estruturados (como requisitos obrigatórios, desejáveis e atividades) e classificação guiada pela taxonomia do Bloco 2.
+
+Para medir a confiabilidade da camada exploratória, o estudo executou uma validação empírica sobre a release versionada \ValReleaseTag\ (\ValBaseTotal\ vagas) \cite{garcia2026techskills}. O protocolo sorteou uma amostra aleatória de \ValAmostra\ anúncios entre os aceitos pelo sistema e realizou duas verificações:
+
+\begin{enumerate}
+	\item \textbf{Revisão manual de escopo e catálogo:} comparação do título e da descrição de cada anúncio com o registro do sistema para identificar vagas fora de tecnologia e habilidades ausentes do vocabulário. Cada anúncio com falha contou uma vez.
+	\item \textbf{Avaliação quantitativa da extração de habilidades:} cálculo de verdadeiros positivos (VP), falsos positivos (FP), falsos negativos (FN) e micro-F1 sobre os pares de vaga e habilidade restritos aos \ValCatalogoRotulos\ rótulos do catálogo. A referência considerou menções explícitas, sinônimos e descrições equivalentes, registrando separadamente as marcações fora do catálogo.
+\end{enumerate}
+
+O micro-F1 segue a expressão:
+
+\begin{equation}
+	\text{Micro-F1} = \frac{2 \times \text{VP}}{2 \times \text{VP} + \text{FP} + \text{FN}}
+	\label{eq:micro-f1}
+\end{equation}
+
+\subsection{Governança de dados, ética e reprodutibilidade}
+
+Os anúncios coletados provêm de páginas públicas sem autenticação. Ainda assim, os portais nem sempre autorizam de forma expressa a redistribuição integral dos textos originais. Por outro lado, preservar as descrições brutas é necessário para auditoria e reprodutibilidade da extração.
+
+O projeto enviou solicitações formais de esclarecimento e autorização às plataformas, ainda sem retorno conclusivo. Como medida de governança, o estudo separa os dados em dois níveis:
+
+\begin{itemize}
+	\item \textbf{Corpus bruto:} mantido sob acesso controlado em banco SQLite, restrito ao uso analítico e à auditoria interna da pesquisa;
+	\item \textbf{Dados derivados públicos:} publicados em formato Parquet no Kaggle \cite{garcia2026kaggle} e no Hugging Face \cite{garcia2026huggingface}, com metadados estruturados e listas de habilidades extraídas, sem redistribuir integralmente o texto bruto dos anúncios.
+\end{itemize}
+
+Essa estratégia converge com práticas adotadas em pesquisa correlata no Brasil. Durante o período, o bolsista realizou interlocução metodológica com a coordenação do projeto SKORE \cite{menezes2026skore}, vinculado ao Instituto de Ciências Matemáticas e de Computação da Universidade de São Paulo (ICMC/USP). O diálogo confirmou preocupações semelhantes quanto à autorização das plataformas e ao uso de acesso controlado para o corpus bruto enquanto se estruturam conjuntos de dados públicos derivados.
+
+\subsection{Etapa atual e próximas etapas metodológicas}
+
+Na etapa atual (Bloco 2), a pesquisa examina a Resolução CNE/CES nº 5/2016 \cite{brasil2016dcn} e os \TotalVolumesSBC\ volumes dos Referenciais de Formação da SBC para os cursos de graduação em Computação \cite{zorzo2017sbc}. Essa análise documental fundamentará uma taxonomia hierárquica em três níveis, ilustrada na Figura~\ref{fig:taxonomia-curricular}:
+
+\begin{enumerate}
+	\item \textbf{Nível 1 -- Tecnologias:} ferramentas, linguagens, bancos de dados e plataformas citadas nos anúncios;
+	\item \textbf{Nível 2 -- Conhecimentos:} núcleos técnicos que agrupam as tecnologias (como programação, banco de dados e infraestrutura);
+	\item \textbf{Nível 3 -- Competências:} competências de formação previstas nas DCNs do MEC e nos Referenciais da SBC.
+\end{enumerate}
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Estrutura conceitual da taxonomia curricular em três níveis e instâncias de validação.}
+	\label{fig:taxonomia-curricular}
+	\includegraphics[width=0.92\textwidth]{fig/diagramas/taxonomia-curricular.drawio.pdf}
+	\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+A taxonomia passará por validação com base nos documentos da SBC, no SWEBOK \cite{washizaki2024swebok} e na revisão dos orientadores. Em seguida, o Bloco 3 aplicará esse modelo sobre o corpus bruto com limpeza dedicada, separação de campos reais dos anúncios, extração, normalização e classificação. Por fim, o Bloco 4 conduzirá a análise comparativa entre as demandas do mercado de entrada e as diretrizes curriculares, consolidando os resultados no relatório final e em artigo científico.
