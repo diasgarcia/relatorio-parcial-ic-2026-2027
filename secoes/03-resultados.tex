@@ -9,11 +9,11 @@ Esta seção apresenta os resultados alcançados na primeira metade da bolsa. Os
 
 \subsection{Consolidação da base empírica}
 
-Entre \DataInicioColeta\ e \DataCorteBase, o pipeline consolidou \TotalVagas\ anúncios de vagas de entrada em tecnologia provenientes de \TotalPortais\ portais públicos. A Tabela~\ref{tab:portais} apresenta a distribuição das vagas por portal de origem.
+Com operação diária automatizada iniciada em \DataInicioPipeline\ e corte mínimo de publicação em \DataCortePublicacao, o pipeline consolidou \TotalVagas\ anúncios de vagas de entrada em tecnologia até \DataCorteBase, provenientes de \TotalPortais\ portais públicos. A Tabela~\ref{tab:portais} apresenta a distribuição das vagas por portal de origem.
 
 \begin{table}[htbp]
 	\centering
-	\caption{Distribuição das vagas de entrada consolidadas por portal de origem (\DataInicioColeta\ a \DataCorteBase).}
+	\caption{Distribuição das vagas de entrada consolidadas por portal de origem (publicações de \DataCortePublicacao\ a \DataCorteBase; coleta diária desde \DataInicioPipeline).}
 	\label{tab:portais}
 	\begin{tabular}{@{}lrr@{}}
 		\toprule
@@ -118,10 +118,11 @@ Na primeira metade do projeto, a pesquisa gerou os seguintes produtos técnico-c
 	\item \textbf{Articulação científica:} troca metodológica sobre extração de competências e governança de dados com pesquisadores do projeto SKORE (ICMC/USP).
 \end{itemize}
 
-Quatro limitações delimitam a interpretação dos resultados parciais:
+Cinco limitações delimitam a interpretação dos resultados parciais:
 
 \begin{enumerate}
 	\item a amostra retrata anúncios publicados nos \TotalPortais\ portais monitorados e não representa a totalidade do mercado nem o número real de contratações;
+	\item os anúncios datados entre \DataCortePublicacao\ e 24/08/2026 representam apenas vagas que ainda estavam abertas nos portais no início da operação diária (\DataInicioPipeline), caracterizando cobertura retroativa parcial; análises temporais contínuas devem considerar a série a partir de \DataInicioPipeline;
 	\item a participação concentrada no LinkedIn pode refletir o perfil de empresas que anunciam nessa rede;
 	\item uma ausência de menção no texto do anúncio não garante que a habilidade seja dispensável na função;
 	\item a camada exploratória atual ainda não separa os anúncios em seções estruturadas nem mapeia as habilidades às competências formais das DCNs do MEC e dos Referenciais da SBC.

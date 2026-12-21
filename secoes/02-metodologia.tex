@@ -25,7 +25,7 @@ A pesquisa encontra-se no Bloco 2 (Referencial e Taxonomia). Essa etapa analisa 
 
 \subsection{Coleta e armazenamento de dados}
 
-Para viabilizar a base empírica, o projeto refinou três escolhas operacionais previstas na proposta inicial, sem alterar os objetivos aprovados:
+O instrumento de coleta \texttt{tech-skills-br} partiu da base inicial de código aberto \texttt{vagas-tech-junior}, distribuída sob licença MIT por \citeonline{souzaneto2026vagastech}. A partir de \DataInicioDesenvolvimento, esse núcleo inicial foi reestruturado e expandido para atender aos objetivos da pesquisa \cite{garcia2026techskills}. Para viabilizar a base empírica, o projeto refinou três escolhas operacionais previstas na proposta inicial, sem alterar os objetivos aprovados:
 
 \begin{itemize}
 	\item \textbf{Recorte de nível de entrada no Brasil:} a coleta concentra-se em vagas de estágio, aprendiz, trainee e nível júnior. Esse recorte alinha a análise ao perfil de estudantes e recém-formados em graduação.
@@ -33,7 +33,7 @@ Para viabilizar a base empírica, o projeto refinou três escolhas operacionais 
 	\item \textbf{Armazenamento em SQLite:} a proposta inicial indicou um banco de dados relacional, citando o MySQL como exemplo. A implementação adotou o SQLite por dispensar servidor dedicado, simplificar a auditoria local e facilitar o versionamento dos snapshots da base.
 \end{itemize}
 
-A coleta opera de forma contínua sobre anúncios publicados a partir de \DataInicioColeta. Cada registro armazena identificadores de origem, título, empresa, localidade, modalidade de trabalho, data de publicação, nível de entrada e texto da descrição. O pipeline aplica deduplicação inicial por identificadores canônicos e critérios combinados de título, empresa, localidade e proximidade temporal.
+A automação diária da coleta entrou em operação contínua em \DataInicioPipeline, com filtro de data mínima de publicação fixado em \DataCortePublicacao. Anúncios datados entre \DataCortePublicacao\ e 24/08/2026 ingressaram na base apenas porque ainda permaneciam abertos nos portais quando a coleta foi iniciada; o acompanhamento longitudinal contínuo corresponde ao período a partir de \DataInicioPipeline. Cada registro armazena identificadores de origem, título, empresa, localidade, modalidade de trabalho, data de publicação, nível de entrada e texto da descrição. O pipeline aplica deduplicação inicial por identificadores canônicos e critérios combinados de título, empresa, localidade e proximidade temporal.
 
 A Figura~\ref{fig:fluxo-coleta} resume o fluxo de aquisição dos anúncios e a separação entre o corpus bruto, o trabalho paralelo exploratório e o fluxo definitivo da pesquisa.
 
