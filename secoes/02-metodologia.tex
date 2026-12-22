@@ -67,9 +67,11 @@ O micro-F1 segue a expressão:
 
 \subsection{Governança de dados, ética e reprodutibilidade}
 
-Os anúncios coletados provêm de páginas públicas sem autenticação. Ainda assim, os portais nem sempre autorizam de forma expressa a redistribuição integral dos textos originais. Por outro lado, preservar as descrições brutas é necessário para auditoria e reprodutibilidade da extração.
+Os anúncios coletados provêm exclusivamente de páginas públicas, sem autenticação e sem mecanismos para contornar controles de acesso ou barreiras de segurança. A coleta respeita os limites de requisição e paginação disponibilizados por cada portal. Ainda assim, as plataformas nem sempre formalizam a permissão para redistribuir o texto integral dos anúncios, enquanto a preservação das descrições brutas continua necessária para auditoria e reprodutibilidade.
 
-O projeto enviou solicitações formais de esclarecimento e autorização às plataformas, ainda sem retorno conclusivo. Como medida de governança, o estudo separa os dados em dois níveis:
+O projeto enviou solicitações formais por e-mail às plataformas monitoradas. Em 24/08/2026, o portal Trampos concedeu autorização expressa por escrito para o uso acadêmico e não comercial dos anúncios públicos de tecnologia entre agosto de 2026 e fevereiro de 2027, condicionada à citação da fonte, à coleta responsável sem impacto técnico, à publicação apenas de resultados agregados e à não disponibilização pública da base bruta coletada. As demais plataformas não enviaram retorno conclusivo até o momento.
+
+Para atender às condições formais do Trampos e às boas práticas de governança sobre as demais fontes, o estudo separa os dados em dois níveis:
 
 \begin{itemize}
 	\item \textbf{Corpus bruto:} mantido sob acesso controlado em banco SQLite, restrito ao uso analítico e à auditoria interna da pesquisa;
@@ -80,7 +82,7 @@ Essa estratégia converge com práticas adotadas em pesquisa correlata no Brasil
 
 \subsection{Etapa atual e próximas etapas metodológicas}
 
-Na etapa atual (Bloco 2), a pesquisa examina a Resolução CNE/CES nº 5/2016 \cite{brasil2016dcn} e os \TotalVolumesSBC\ volumes dos Referenciais de Formação da SBC para os cursos de graduação em Computação \cite{zorzo2017sbc}. Essa análise documental fundamentará uma taxonomia hierárquica em três níveis, ilustrada na Figura~\ref{fig:taxonomia-curricular}:
+Na etapa atual (Bloco 2), a pesquisa examina a Resolução CNE/CES nº 5/2016 \cite{brasil2016dcn} e os \TotalVolumesSBC\ volumes dos Referenciais de Formação da SBC que cobrem os cursos de Computação, Cibersegurança, Ciência de Dados e Inteligência Artificial \cite{zorzo2017sbc, sbc2023ciberseguranca, sbcabe2023cienciadedados, sbc2024ia}. Essa análise documental fundamentará uma taxonomia hierárquica em três níveis, ilustrada na Figura~\ref{fig:taxonomia-curricular}:
 
 \begin{enumerate}
 	\item \textbf{Nível 1 -- Tecnologias:} ferramentas, linguagens, bancos de dados e plataformas citadas nos anúncios;
