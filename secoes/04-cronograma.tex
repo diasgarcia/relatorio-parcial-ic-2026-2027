@@ -12,13 +12,13 @@ A Tabela~\ref{tab:cronograma} compara o andamento real da pesquisa com as treze 
 	\caption{Acompanhamento das etapas previstas no cronograma do projeto aprovado (ago/2026 a jul/2027).}
 	\label{tab:cronograma}
 	\small
-	\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}Xcc>{\centering\arraybackslash}p{3.0cm}@{}}
+	\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}Xcc>{\centering\arraybackslash}p{3.6cm}@{}}
 		\toprule
 		\textbf{Etapa} & \textbf{Atividade prevista no projeto} & \textbf{Período} & \textbf{Bloco} & \textbf{Status} \\
 		\midrule
 		i    & Levantamento bibliográfico sobre mercado de TI e estudos correlatos & Ago--Set/26 & 1 e 2 & Concluída (contínuo) \\
 		ii   & Definição das fontes de dados e planejamento da coleta & Ago--Set/26 & 1 & Concluída \\
-		iii  & Coleta e armazenamento contínuo dos dados de vagas & Set--Nov/26 & 1 & Implementada (operação contínua) \\
+		iii  & Coleta e armazenamento contínuo dos dados de vagas & Set--Nov/26 & 1 & Implementada (operação~contínua) \\
 		iv   & Pré-processamento e tratamento dos dados (camada exploratória; refino no Bloco 3) & Out--Dez/26 & 1 e 3 & Parcial \\
 		v    & Extração de competências a partir das descrições (exploratória validada; definitiva no Bloco 3) & Nov/26--Jan/27 & 1 e 3 & Parcial \\
 		vi   & Organização em banco relacional (SQLite) e integração com Python & Nov/26--Jan/27 & 1 & Concluída \\
@@ -39,7 +39,7 @@ Na segunda metade do cronograma (março a agosto de 2027), o plano de trabalho p
 
 \begin{enumerate}
 	\item \textbf{Conclusão do Bloco 2:} finalizar a análise documental da Resolução CNE/CES nº 5/2016 e dos \TotalVolumesSBC\ volumes dos Referenciais da SBC, formalizar a taxonomia em três níveis e validá-la com o SWEBOK e com os orientadores.
-	\item \textbf{Execução do Bloco 3:} reconstruir o pipeline de tratamento para separar campos reais dos anúncios (requisitos obrigatórios, desejáveis e responsabilidades), aplicar limpeza e deduplicação voltadas à pesquisa e classificar a base conforme a taxonomia validada, com possível avaliação comparativa usando modelos de linguagem locais (LLMs).
+	\item \textbf{Execução do Bloco 3:} reconstruir o pipeline offline de tratamento sobre a base consolidada ao final do período de coleta (mantendo a aquisição ativa durante a vigência e preservando o corpus bruto) para aplicar deduplicação em duas etapas (filtro local por empresa, janela temporal e similaridade lexical, seguido de modelo juiz calibrado na zona cinzenta com revisão manual), separar campos reais dos anúncios (requisitos obrigatórios, desejáveis e responsabilidades) e classificar a base conforme a taxonomia validada, com possível avaliação comparativa usando modelos de linguagem locais (LLMs).
 	\item \textbf{Execução do Bloco 4:} calcular indicadores de aderência e lacunas (\emph{skill gaps}) entre as competências exigidas em vagas de entrada e as diretrizes curriculares dos cursos de Computação.
 	\item \textbf{Disseminação científica:} redigir o relatório final (\PrazoFinal), preparar a apresentação no Congresso de Iniciação Científica (CIC) da UNIFIO e submeter artigo científico em evento ou periódico da área.
 \end{enumerate}
